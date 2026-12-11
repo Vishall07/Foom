@@ -1,0 +1,18 @@
+# .NET / Visual Studio build outputs
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+publish/
+installer_output/
+
+# Google OAuth client credentials & local secrets (excluded from Git)
+google_oauth.json
+client_secret*.json
+appsettings.Local.json
+*.secrets.json

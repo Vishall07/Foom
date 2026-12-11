@@ -1,0 +1,57 @@
+<Window x:Class="Foom.Views.CountdownWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Foom Countdown"
+        Width="280"
+        Height="260"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        KeyDown="OnWindowKeyDown">
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding CancelCountdownCommand}" />
+    </Window.InputBindings>
+
+    <Border CornerRadius="24"
+            Background="#EE141724"
+            BorderBrush="#4A6366F1"
+            BorderThickness="2"
+            Padding="24">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="28" ShadowDepth="6" Opacity="0.6" Color="Black" />
+        </Border.Effect>
+
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="GET READY"
+                       Foreground="#A5B4FC"
+                       FontSize="12"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,6" />
+
+            <Border Width="116"
+                    Height="116"
+                    CornerRadius="58"
+                    Background="#232842"
+                    BorderBrush="#6366F1"
+                    BorderThickness="3"
+                    Margin="0,4,0,14">
+                <TextBlock Text="{Binding CountdownRemaining}"
+                           Foreground="White"
+                           FontSize="60"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Border>
+
+            <Button Content="Cancel (Esc)"
+                    Command="{Binding CancelCountdownCommand}"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    HorizontalAlignment="Center"
+                    Padding="16,6" />
+        </StackPanel>
+    </Border>
+</Window>
